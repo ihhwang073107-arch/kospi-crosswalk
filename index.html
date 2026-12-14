@@ -21,9 +21,75 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 </style>
 </head>
 <body>
+<script>
+(function(){function fit(){var w=innerWidth,h=innerHeight,R=document.documentElement,rot=h>w&&w<=760,W=rot?h:w,H=rot?w:h;R.classList.toggle('rot',rot);R.style.setProperty('--gh',H+'px');if(rot)R.style.setProperty('--gw',W+'px');else R.style.removeProperty('--gw');R.classList.toggle('phoneL',H<=520);}
+fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,250)});})();
+</script>
+<style>
+html.rot,html.rot body{overflow:hidden;height:100%}
+html.rot .game{position:fixed;top:0;left:0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+html.phoneL .game{min-height:0}
+html.phoneL .hud{top:8px;left:10px;right:10px}
+html.phoneL .logo-s{display:none}
+html.phoneL .hl{gap:5px}
+html.phoneL .hb{font-size:12px;padding:3px 10px;min-height:32px;white-space:nowrap}
+html.phoneL .hr{flex-wrap:nowrap;gap:6px}
+html.phoneL .card-s{font-size:11px;padding:3px 8px}html.phoneL .card-s b{font-size:15px}
+html.phoneL .dots i{width:10px;height:10px}
+html.phoneL .chips{left:auto;right:10px;top:48px}
+html.phoneL .chip2{min-height:28px;padding:1px 8px;font-size:12px}
+html.phoneL .panel{top:60px;left:10px;width:min(290px,36%);max-height:calc(100% - 70px);overflow:auto;padding:8px 12px;border-radius:16px;background:var(--cream)!important}
+html.phoneL .panel h2{font-size:18px;margin-bottom:6px}
+html.phoneL .panel p{font-size:13px;margin:3px 0}
+html.phoneL .meta{font-size:11px;margin-bottom:4px}
+html.phoneL .tip{font-size:12px;margin-top:6px}
+html.phoneL .floor b{font-size:16px}html.phoneL .floor div{font-size:12px}html.phoneL .bld{grid-template-rows:repeat(10,3px)}
+html.phoneL .btns{gap:6px;margin-top:8px}
+html.phoneL .fb{min-height:42px;font-size:16px;border-radius:12px}
+html.phoneL .fb small{font-size:10px}
+html.phoneL .verdict{font-size:18px}
+html.phoneL .money{padding:4px 8px;margin:6px 0}html.phoneL .money .big{font-size:22px}
+html.phoneL .stat{font-size:30px}
+html.phoneL .news{font-size:12px;padding:6px 8px}
+html.phoneL .key{gap:4px;margin:6px 0}html.phoneL .key div{font-size:11px;padding:4px 8px}html.phoneL .key b{font-size:13px}
+html.phoneL .ticket{padding:8px 10px;margin:4px 0 6px;font-size:13px}
+html.phoneL .nx{margin-top:8px}
+html.phoneL .bub{max-width:170px;font-size:12px;padding:6px 10px}
+html.phoneL .alert{font-size:18px;padding:5px 14px}
+html.phoneL .press-hint{font-size:11px;bottom:auto;top:48px}
+html.phoneL .boom{font-size:70px}
+html.phoneL .start{padding:12px}
+html.phoneL .start>div{display:grid;grid-template-columns:auto auto;column-gap:clamp(24px,6vw,64px);align-items:center;justify-items:center}
+html.phoneL .logo{grid-row:1/5;font-size:clamp(56px,15vh,84px)}
+html.phoneL .sublogo{margin:0 0 4px}
+html.phoneL .press{font-size:20px;margin:4px 0 8px}
+html.phoneL .menu{gap:8px}html.phoneL .menu .fb{min-width:210px;font-size:22px;min-height:50px}html.phoneL .menu .fb.k{font-size:17px;min-height:42px}
+html.phoneL .howto{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(500px,92%);margin:0;z-index:3;font-size:13px}
+html.phoneL .intro,html.phoneL .dict{padding:8px}
+html.phoneL .ibox{max-height:calc(var(--gh) - 16px);overflow:auto;padding:10px 14px;gap:6px;border-radius:18px;background:var(--cream)!important}
+html.phoneL .ibox.wide .slide{max-height:none;overflow:visible}
+html.phoneL .slide h2{font-size:21px;margin:2px 0 6px}
+html.phoneL .slide p{font-size:13px;margin:4px 0}
+html.phoneL .comic{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+html.phoneL .cut p{font-size:11px!important;padding:5px 6px;line-height:1.35}
+html.phoneL .pic{gap:6px;margin:6px 0;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}html.phoneL .pic div{font-size:12px;padding:5px 8px}html.phoneL .pic b{font-size:16px}
+html.phoneL .inav .fb{min-height:40px;font-size:15px}
+html.phoneL .dict>div{max-height:calc(var(--gh) - 16px);padding:12px;background:var(--cream)!important}
+html.phoneL .endbox .one{font-size:14px!important}
+html.phoneL .endgrid{gap:10px}
+html.phoneL .endcard{padding:10px}html.phoneL .endcard p{font-size:13px}
+html.phoneL .real{font-size:12px;padding:8px 10px}
+html.phoneL #chart{height:200px}
+html.phoneL .gl h3{font-size:15px}html.phoneL .gl p{font-size:12px}
+html.phoneL .ibox:not(.endbox){display:flex;flex-direction:column;overflow:hidden}
+html.phoneL .ibox:not(.endbox)>.slides{flex:1 1 auto;min-height:0}
+html.phoneL .ibox:not(.endbox) .slide{max-height:none;overflow-y:auto}
+html.phoneL .endcard svg.big,html.phoneL .endbox svg.big{max-height:calc(var(--gh) * .5);width:auto;max-width:100%}
+.slides .slide{padding-top:10px;padding-bottom:14px;-webkit-mask-image:linear-gradient(transparent,#000 10px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(transparent,#000 10px,#000 calc(100% - 14px),transparent)}
+</style>
 
 <style>
-.game{position:relative;height:100svh;min-height:620px;overflow:hidden;background:linear-gradient(#efefed,#d9d9d6)}
+.game{position:relative;height:var(--gh,100svh);width:var(--gw,100%);min-height:620px;overflow:hidden;background:linear-gradient(#efefed,#d9d9d6)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #gl [stroke="#3b2a22"]:not(#face):not(.ring){stroke:#3b2a2226}
 #gl text[stroke]{stroke:#3b2a2299}
@@ -127,20 +193,20 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 @keyframes fl2{50%{opacity:.4}}
 .alert{top:auto;bottom:36%}
 .alert{left:50%}
-@media(max-width:760px){.bub,.panel .tip:not([style]),.logo-s{display:none!important}.hb{font-size:11px;padding:3px 8px;min-height:34px;white-space:nowrap}.hl{max-width:52%}.hr{flex-wrap:nowrap;gap:4px}.card-s{font-size:11px;padding:4px 8px}.card-s b{font-size:15px}.chips{left:auto!important;right:8px;top:100px!important;bottom:auto!important}.chip2{min-height:30px;padding:2px 8px}.panel{left:10px;right:10px;width:auto;transform:none;top:150px;max-height:none;padding:10px 12px}.panel h2{font-size:19px}.fb{font-size:18px;min-height:54px}.bub{max-width:150px;font-size:12px}.chips{bottom:auto;top:auto;left:8px;bottom:38%}.boom{left:50%;top:40%}.hud .hl{max-width:60%}}
+@media(max-width:760px) and (orientation:landscape) and (min-height:521px){.bub,.panel .tip:not([style]),.logo-s{display:none!important}.hb{font-size:11px;padding:3px 8px;min-height:34px;white-space:nowrap}.hl{max-width:52%}.hr{flex-wrap:nowrap;gap:4px}.card-s{font-size:11px;padding:4px 8px}.card-s b{font-size:15px}.chips{left:auto!important;right:8px;top:100px!important;bottom:auto!important}.chip2{min-height:30px;padding:2px 8px}.panel{left:10px;right:10px;width:auto;transform:none;top:150px;max-height:none;padding:10px 12px}.panel h2{font-size:19px}.fb{font-size:18px;min-height:54px}.bub{max-width:150px;font-size:12px}.chips{bottom:auto;top:auto;left:8px;bottom:38%}.boom{left:50%;top:40%}.hud .hl{max-width:60%}}
 /* 시작 전 스토리 넘겨보기 */
 .intro{position:absolute;inset:0;z-index:8;display:none;place-items:center;background:#3b2a2240;padding:14px}
 .intro.on{display:grid}
 .ibox{width:min(620px,100%);background:var(--cream);border:2px solid #3b2a2240;border-radius:24px;box-shadow:0 8px 24px #3b2a2226;padding:16px;display:grid;gap:10px}
 #outro{z-index:10}
-.endbox{max-height:90svh;overflow:auto}
+.endbox{max-height:calc(var(--gh,100svh)*.90);overflow:auto}
 .real{background:#fff0f5;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:14px;line-height:1.55}.real ol{margin:6px 0 0;padding-left:18px}.real li{margin:3px 0}
 .endbox svg.big,.endcard svg.big{display:block;width:100%;max-width:520px;margin:6px auto 8px;border-radius:14px;height:auto}
 .endbox .one{font-size:16px!important;margin:4px 0 8px}
 .endgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center}
 .endgrid svg.big{margin:0}
 .dex{grid-template-columns:repeat(6,minmax(0,1fr))!important}
-@media(max-width:700px){.endgrid{grid-template-columns:minmax(0,1fr)}.dex{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:700px) and (orientation:landscape){.endgrid{grid-template-columns:minmax(0,1fr)}.dex{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .dex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
 .dx{background:#f2f1ef;border-radius:12px;padding:6px;font-size:12px;line-height:1.35;text-align:center;color:var(--mute)}
 .dx svg{display:block;width:100%;height:auto;border-radius:8px}.dx.on{color:var(--ink);background:#fff0f5}
@@ -179,7 +245,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .noGL{position:absolute;left:14px;bottom:60px;font-size:13px;z-index:4}
 .dict{position:absolute;inset:0;z-index:9;display:none;place-items:center;background:#3b2a2266;padding:16px}
 .dict.on{display:grid}
-.dict>div{background:var(--cream);border:2px solid #3b2a2240;border-radius:22px;box-shadow:0 8px 24px #3b2a2226;max-width:640px;width:100%;max-height:86svh;overflow:auto;padding:18px}
+.dict>div{background:var(--cream);border:2px solid #3b2a2240;border-radius:22px;box-shadow:0 8px 24px #3b2a2226;max-width:640px;width:100%;max-height:calc(var(--gh,100svh)*.86);overflow:auto;padding:18px}
 .dict h2{font-size:28px;margin-bottom:8px}
 </style>
 
@@ -321,8 +387,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 </section>
 
 <style>
-.ibox.wide{width:min(860px,100%);max-height:88svh}
-.ibox.wide .slide{max-height:68svh;overflow:auto}
+.ibox.wide{width:min(860px,100%);max-height:calc(var(--gh,100svh)*.88)}
+.ibox.wide .slide{max-height:calc(var(--gh,100svh)*.68);overflow:auto}
 .lede{font-size:15px;margin:0 0 10px}
 .endcard{background:#fff;border:2px solid #3b2a2240;border-radius:18px;padding:16px}
 .endcard .big{font-size:clamp(24px,3.4vw,34px);margin:6px 0}
@@ -343,7 +409,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .fact{background:#fff;border:1.5px solid #3b2a2235;border-radius:12px;padding:6px 10px}.fact .big{font-size:22px}.fact div:last-child{font-size:12px;color:var(--mute)}
 .fact.hl .big{color:var(--r)}
 .src{font-size:12px;color:var(--mute);margin-top:12px}
-@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px) and (orientation:landscape){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 
@@ -425,6 +491,27 @@ function initAudio() {
   const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1800;
   rainG = ac.createGain(); rainG.gain.value = 0; src.connect(f).connect(rainG).connect(master); src.start();
 }
+
+/* ───────── 배경음: 시작 화면·스토리에서만 (게임 중엔 꺼짐) ───────── */
+let bgmG = null, bgmT = null, bgmNext = 0, bgmStep = 0;
+const BS = 60 / 100 / 2, mf = m => 440 * Math.pow(2, (m - 69) / 12);
+const MEL = [[76,0,79,0,84,79,76,0, 72,0,76,0,81,76,72,0, 77,0,81,0,84,81,77,0, 79,0,83,0,86,0,79,0],
+             [84,0,83,0,81,0,79,0, 76,0,77,0,79,0,72,0, 77,0,76,0,74,0,72,0, 74,0,76,0,79,0,0,0]];
+const BASS = [48, 45, 41, 43];
+function bnote(t, f, len, v, type) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0005, t + len); o.connect(g).connect(bgmG); o.start(t); o.stop(t + len + .05); }
+function bgmTick() {
+  while (bgmNext < ac.currentTime + .3) {
+    const i = bgmStep % 32, m = MEL[Math.floor(bgmStep / 32) % 2][i], t = bgmNext;
+    if (m) { bnote(t, mf(m), .55, .11, 'sine'); bnote(t, mf(m + 12), .3, .025, 'sine'); }
+    if (i % 8 === 0) bnote(t, mf(BASS[i / 8]), 1.1, .09, 'triangle');
+    if (i % 8 === 4) bnote(t, mf(BASS[(i - 4) / 8] + 7), .6, .05, 'triangle');
+    bgmNext += BS; bgmStep++;
+  }
+}
+function startBgm() { if (!ac || bgmT) return; bgmG = ac.createGain(); bgmG.gain.value = 0; bgmG.connect(master); bgmG.gain.setTargetAtTime(.55, ac.currentTime, .4); bgmNext = ac.currentTime + .15; bgmStep = 0; bgmT = setInterval(bgmTick, 80); bgmTick(); }
+function stopBgm() { if (!bgmT) return; clearInterval(bgmT); bgmT = null; const g = bgmG; g.gain.setTargetAtTime(0, ac.currentTime, .3); setTimeout(() => g.disconnect(), 2000); }
+const wakeBgm = () => { initAudio(); if (document.getElementById('start') || document.getElementById('intro').classList.contains('on')) startBgm(); };
+document.addEventListener('pointerdown', wakeBgm, {once: true}); document.addEventListener('keydown', wakeBgm, {once: true});
 function rainSound(lv) { if (rainG) rainG.gain.setTargetAtTime([0, .006, .022, .012][lv] || 0, ac.currentTime, .5); }
 snd.onclick = () => { on = !on; snd.textContent = on ? '소리 ON' : '소리 OFF'; snd.setAttribute('aria-pressed', on); if (master) master.gain.value = on ? .4 : 0; };
 function noise(t, len, type, freq, vol, q, pan) {
@@ -772,9 +859,9 @@ function buildScene() {
     fingerX += (tx - fingerX) * Math.min(1, dt * 10); fingerY += (ty - fingerY) * Math.min(1, dt * 10);
     rh.setAttribute('transform', `translate(${fingerX} ${fingerY})`);
     /* 말풍선·이름표 위치 */
-    const bb = stk.getBoundingClientRect(), gb = game.getBoundingClientRect();
-    if (mode !== 'hit' && bb.width) { bub.style.display = ''; bub.style.left = Math.max(170, bb.left - gb.left + 6) + 'px'; bub.style.top = Math.max(120, bb.top - gb.top + 4) + 'px'; } else bub.style.display = 'none';
-    tags.forEach(tg => { const r2 = tg.o.getBoundingClientRect(); const vis = r2.width && r2.right > gb.left && r2.left < gb.right; tg.el.style.display = vis ? '' : 'none'; tg.el.style.left = (r2.left + r2.width / 2 - gb.left + tg.dx) + 'px'; tg.el.style.top = (r2.top - gb.top + tg.dy) + 'px'; });
+    const gb = game.getBoundingClientRect(), ROT = document.documentElement.classList.contains('rot'), GH = game.clientHeight, GW = game.clientWidth; const lr = r => ROT ? {left: r.top - gb.top, right: r.bottom - gb.top, top: GH - (r.right - gb.left), width: r.height} : {left: r.left - gb.left, right: r.right - gb.left, top: r.top - gb.top, width: r.width}; const bb = lr(stk.getBoundingClientRect());
+    if (mode !== 'hit' && bb.width) { bub.style.display = ''; bub.style.left = Math.max(170, bb.left + 6) + 'px'; bub.style.top = Math.max(document.documentElement.classList.contains('phoneL') ? 80 : 120, bb.top + 4) + 'px'; } else bub.style.display = 'none';
+    tags.forEach(tg => { const r2 = lr(tg.o.getBoundingClientRect()); const vis = r2.width && r2.right > 0 && r2.left < GW; tg.el.style.display = vis ? '' : 'none'; tg.el.style.left = (r2.left + r2.width / 2 + tg.dx) + 'px'; tg.el.style.top = (r2.top + tg.dy) + 'px'; });
     requestAnimationFrame(frame);
   }
   const bub = document.getElementById('bub');
@@ -810,8 +897,9 @@ const show = html => { panel.hidden = false; panel.classList.remove('mini'); pan
 
 $('dictB').onclick = () => { initAudio(); play('click'); $('dict').classList.add('on'); };
 $('dictX').onclick = () => { play('click'); $('dict').classList.remove('on'); };
+$('howto').onclick = () => $('howto').classList.remove('on');
 $('how').onclick = () => { initAudio(); play('click'); $('howto').classList.toggle('on'); };
-$('go').onclick = () => { initAudio(); play('horn'); $('start').remove(); game.classList.add('started'); $('logoS').classList.add('on'); drawDots(); drawWallet(); drawHP(); setWx('sun'); drawSpeed(1); openIntro(); };
+$('go').onclick = () => { initAudio(); startBgm(); try { if (matchMedia('(pointer:coarse)').matches && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen({navigationUI: 'hide'}).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {}); } catch (e) {} play('horn'); $('start').remove(); game.classList.add('started'); $('logoS').classList.add('on'); drawDots(); drawWallet(); drawHP(); setWx('sun'); drawSpeed(1); openIntro(); };
 
 /* 리모컨: 3D 버튼 위의 투명 버튼, 키보드 1·2·3 */
 let armed = null;
@@ -870,10 +958,10 @@ let sT = 0; slides.addEventListener('scroll', () => { clearTimeout(sT); sT = set
 $('iprev').onclick = () => { play('click'); goSlide(si - 1); };
 $('inext').onclick = () => { play('click'); if (si === SN - 1) { $('intro').classList.remove('on'); practice(); } else goSlide(si + 1); };
 document.addEventListener('keydown', e => { if (!$('intro').classList.contains('on')) return; if (e.key === 'ArrowRight') $('inext').click(); if (e.key === 'ArrowLeft') $('iprev').click(); });
-function openIntro() { mood('happy'); say('이현아! 옥상에서 기다릴게~'); $('intro').classList.add('on'); si = 0; slides.scrollLeft = 0; drawIdots(); }
+function openIntro() { startBgm(); mood('happy'); say('이현아! 옥상에서 기다릴게~'); $('intro').classList.add('on'); si = 0; slides.scrollLeft = 0; drawIdots(); }
 
 $('restartB').onclick = () => { initAudio(); play('click'); clearT(); disarm(); picks = []; hist = []; money = 100; invested = false; crashes = 0; lastCrash = 'chip'; drawDots(); drawWallet(); drawHP(); G3.setBandage(0); G3.clearActors(); G3.resetCam(); G3.setCity(0); setWx('sun'); drawSpeed(1); panel.hidden = true; hideAlert(); $('outro').classList.remove('on'); $('dict').classList.remove('on'); boom.classList.remove('on'); openIntro(); };
-function practice() {
+function practice() { stopBgm();
   clearT(); G3.resetCam(); G3.clearActors(); G3.setBlink(true); G3.resetPress(); G3.setVol(1); mood(''); hideAlert(); say('GO 버튼을 눌러 봐!');
   show(`<div class="meta"><span class="chip">연습</span><span class="lv">주식 몰라도 OK</span></div><h2>신호 버튼의 GO를 눌러 보세요</h2>`);
   arm(k => { G3.pressBtn(k); later(() => G3.setLamp(k), 250); play(k === 'g' ? 'ding' : 'hmm', .3); mood('happy'); say(k === 'g' ? '완벽해!' : '그것도 좋아, 뜻만 기억해!');
@@ -1063,6 +1151,9 @@ function openOutro() { $('outro').classList.add('on'); oi = 0; os2.scrollLeft = 
 document.addEventListener('keydown', e => { if (!$('outro').classList.contains('on')) return; if (e.key === 'ArrowRight') $('onext').click(); if (e.key === 'ArrowLeft') $('oprev').click(); if (e.key === 'Escape') $('outro').classList.remove('on'); });
 
 }
+
+function fitSvg() { const gl = document.getElementById('gl'), L = document.documentElement.classList.contains('phoneL'); gl.setAttribute('viewBox', L ? '0 -40 1600 1000' : '0 0 1600 1000'); gl.setAttribute('preserveAspectRatio', L ? 'xMidYMax slice' : 'xMidYMid slice'); }
+fitSvg(); addEventListener('resize', fitSvg); addEventListener('orientationchange', () => setTimeout(fitSvg, 300));
 </script>
 </body>
 </html>
